@@ -68,7 +68,7 @@ Node `pg_try_advisory_lock`/unlock path exercised via worker heartbeat below.
 
 | Item | Status | Why |
 |------|--------|-----|
-| GitHub Actions CI run | **Pending push** | Workflow authored and local equivalent commands pass; no CI run until pushed to remote. |
+| GitHub Actions CI run | **Passed** | Run `49673541709` on `winmican26-cmyk/stockholm-life` `main` (`a820905`): all steps green in 54s — install, bootstrap, migrate as `sl_migrator`, lint/check-rules/typecheck/tests (with Postgres 16 service), web + services build. URL: https://github.com/winmican26-cmyk/stockholm-life/actions/runs/49673541709. Note: non-blocking annotation that v4 GitHub actions target Node 20 and are forced onto Node 24; bump action versions later. |
 | Fly.io apps/Postgres/Redis provisioning | **Blocked** | `fly auth whoami` → no access token; no billing/domain control confirmed. |
 | Docker image build / compose up | **Not run** | No Docker daemon on workstation. Dockerfile authored and syntax-reviewed only. |
 | Staging + production `GET /api/healthz` 200 | **Blocked** | Depends on Fly provisioning and DNS. |

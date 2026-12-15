@@ -99,7 +99,7 @@ fly deploy . --config infra/fly/worker.toml
 
 ## 6. Staging + production acceptance for M0 exit gate
 
-- [ ] CI green on the pushed repo (GitHub Actions run URL recorded).
+- [x] CI green on the pushed repo — run `49673541709` (https://github.com/winmican26-cmyk/stockholm-life/actions/runs/49673541709).
 - [ ] `https://<staging-host>/api/healthz` returns `{"ok":true,...}` with HTTP 200.
 - [ ] `https://<staging-host>/api/readyz` returns 200 (DB reachable as `sl_app`).
 - [ ] Production placeholder `GET /api/healthz` returns 200.
@@ -112,4 +112,4 @@ fly deploy . --config infra/fly/worker.toml
 | `fly auth whoami` → no access token | Cannot create Fly apps, Postgres, Redis, deploy staging/prod | Founder runs `fly auth login` / provides `FLY_API_TOKEN` |
 | No Docker daemon | Could not build/test the Docker image locally; compose not started | Install/start Docker Desktop or rely on authenticated remote build |
 | Domain/DNS control unconfirmed (Q2) | Cannot attach custom domain or Cloudflare | Confirm domain + Cloudflare access |
-| GitHub remote given but not configured/pushed | CI has not run on GitHub yet | Push to `winmican26-cmyk/stockholm-life` (done at M0 close if remote accepts) |
+| GitHub remote | **Resolved at M0 close** — pushed `main` to `winmican26-cmyk/stockholm-life`; CI run `49673541709` green | — |

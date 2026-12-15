@@ -84,7 +84,7 @@ Each milestone has a single objective and testable exit gate. **Do not start the
 **Objective:** A building, deployable skeleton and settled decisions.
 
 - [x] Confirm ADRs in `04-decisions-and-open-questions.md` (founder: "Proceed with default", 2026-12-15; ADR-012 legal entity remains open).
-- [x] Create repository, monorepo layout, lint/typecheck/test CI (workflow authored; GitHub run pending push).
+- [x] Create repository, monorepo layout, lint/typecheck/test CI (pushed to `winmican26-cmyk/stockholm-life`; GitHub Actions run `49673541709` green).
 - [ ] Provision Fly.io (Stockholm), managed Postgres (EU), Redis (EU), Cloudflare DNS, staging + production apps. **(blocked: no Fly auth, no Docker daemon, domain/DNS unconfirmed — see `docs/runbooks/provisioning.md`)**
 - [ ] `GET /api/healthz` deployed on staging and production placeholder. **(local verified on web/realtime/worker; staging/prod pending provisioning)**
 - [x] DB migration pipeline works with separate migrator role (verified against Postgres 16: bootstrap idempotent, migrate idempotent, app role DDL denied, integration tests green).
