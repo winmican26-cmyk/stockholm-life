@@ -5,7 +5,8 @@ export type JobOutcome = "ran" | "skipped_locked" | "skipped_duplicate";
 /**
  * Runs a scheduled job at most once per (jobName, runKey) across all worker
  * instances. A session advisory lock prevents concurrent attempts; the unique
- * job_runs row prevents duplicate work after restarts or retries.
+ * job_runs row prevents duplicate work after restarts or retries. A row that
+ * previously failed may be re-claimed and retried with the same key.
  */
 export async function runJob(
   pool: Pool,
@@ -28,7 +29,9 @@ export async function runJob(
 
     const inserted = await client.query<{ id: string }>(
       "INSERT INTO job_runs (job_name, run_key, status) VALUES ($1, $2, 'running') " +
-        "ON CONFLICT (job_name, run_key) DO NOTHING RETURNING id",
+        "ON CONFLICT (job_name, run_key) DO UPDATE " +
+        "SET status = 'running', started_at = now(), finished_at = NULL " +
+        "WHERE job_runs.status = 'failed' RETURNING id",
       [jobName, runKey],
     );
     const runId = inserted.rows[0]?.id;

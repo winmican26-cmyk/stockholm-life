@@ -1,12 +1,16 @@
-/* Stockholm Life service worker (PWA app shell).
- * Strategy:
- *  - Never cache API, socket, or non-GET requests.
- *  - Page navigations: network-first, falling back to the cached offline page.
- *  - Same-origin static assets: cache-first with background refresh.
+export const dynamic = "force-dynamic";
+
+/**
+ * Serves the PWA service worker with a cache version derived from the running
+ * release (APP_VERSION). Every deploy with a new APP_VERSION retires the old
+ * shell/asset caches on activate; the worker itself is never cached.
  */
-const VERSION = "v1";
-const SHELL_CACHE = `sl-shell-${VERSION}`;
-const ASSET_CACHE = `sl-assets-${VERSION}`;
+export function GET(): Response {
+  const version = (process.env.APP_VERSION ?? "dev").replace(/[^A-Za-z0-9._-]/g, "_");
+  const source = `/* Generated service worker — Stockholm Life PWA app shell. */
+const VERSION = "${version}";
+const SHELL_CACHE = \`sl-shell-\${VERSION}\`;
+const ASSET_CACHE = \`sl-assets-\${VERSION}\`;
 const OFFLINE_URL = "/offline";
 const PRECACHE = [
   OFFLINE_URL,
@@ -82,3 +86,14 @@ self.addEventListener("fetch", (event) => {
     }),
   );
 });
+`;
+
+  return new Response(source, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/javascript; charset=utf-8",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+      "Service-Worker-Allowed": "/",
+    },
+  });
+}

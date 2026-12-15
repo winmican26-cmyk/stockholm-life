@@ -13,8 +13,8 @@ interface InstallButtonProps {
 
 /**
  * Shows a native install button when the browser fires beforeinstallprompt
- * (Chromium/Android). iOS users install via Share → Add to Home Screen, and
- * desktop users via the address-bar install icon.
+ * (Chromium/Android). Dedicated iOS/desktop install guidance UI is planned for
+ * the M6 PWA polish pass.
  */
 export function InstallButton({ label }: InstallButtonProps) {
   const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
@@ -40,8 +40,9 @@ export function InstallButton({ label }: InstallButtonProps) {
   return (
     <button
       type="button"
-      onClick={() => {
-        void promptEvent.prompt();
+      onClick={async () => {
+        await promptEvent.prompt();
+        await promptEvent.userChoice.catch(() => undefined);
         setPromptEvent(null);
       }}
       className="inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-6 py-3 text-sm font-semibold text-gold hover:bg-gold/20"

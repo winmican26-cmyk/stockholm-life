@@ -79,3 +79,18 @@ Node `pg_try_advisory_lock`/unlock path exercised via worker heartbeat below.
 ## 7. Local cluster cleanup
 
 The temporary PostgreSQL cluster at `C:\Users\mican\AppData\Local\Temp\opencode\sl-pgtest` was stopped with `pg_ctl stop` and deleted after validation to free disk space; no system PostgreSQL service (port 5432) was modified.
+
+## 8. Independent review and fixes
+
+An independent read-only reviewer inspected M0 and returned **REQUEST-CHANGES** with no blockers, two majors and three minors. All were fixed before starting M1:
+
+| Finding | Severity | Fix |
+|---------|----------|-----|
+| `infra/docker/node.Dockerfile` copied host `node_modules`/`.next`/`.git` into the image | Major | Added `.dockerignore` excluding `node_modules`, `.next`, `.git`, `dist`, env files, docs and content; build context is now source-only. |
+| Service worker cache version hardcoded to `v1`; old caches never retired | Major | Replaced static `public/sw.js` with dynamic route handler `apps/web/src/app/sw.js/route.ts` deriving cache VERSION from `APP_VERSION` (sanitized for JS string safety). Verified `/sw.js` returns 200, JS content type, no-store cache, `Service-Worker-Allowed: /`, and `const VERSION = "m0-fix-1"` when run with `APP_VERSION=m0-fix-1`. |
+| Install button hid before `userChoice` resolved | Minor | `install-button.tsx` awaits `prompt()` then `userChoice`, then clears state. |
+| Failed `job_runs` row blocked retrying the same run key | Minor | `run-job.ts` upsert now re-claims a row only when `status = 'failed'`, resetting `started_at`/`finished_at`; succeeded/running rows still skip as duplicates. |
+| Manifest `lang` hardcoded to `sv` | Minor | Removed `lang` from manifest; locale remains set on `<html lang>` per request. |
+| iOS install-guidance comment implied UI | Nit | Comment now states dedicated iOS/desktop install guidance is planned for M6. |
+
+Re-validation after fixes: `pnpm lint`, `pnpm check:rules`, `pnpm typecheck`, `pnpm test`, and `NODE_ENV=production pnpm --filter @stockholmlife/web build` all passed; `/sw.js` and `/manifest.webmanifest` smoke checks passed as above.
