@@ -1,0 +1,35 @@
+from_slug,to_slug,mode,duration_seconds,fare_sek,notes
+t-centralen,fika-bageri,walk,600,0,Crossing to Södermalm on foot
+t-centralen,fika-bageri,bike,300,0,City bike
+t-centralen,fika-bageri,sl,360,39,Metro to Södermalm then short walk
+t-centralen,fika-bageri,taxi,240,110,Direct taxi
+t-centralen,matbutik,walk,720,0,
+t-centralen,matbutik,bike,360,0,
+t-centralen,matbutik,sl,420,39,
+t-centralen,matbutik,taxi,300,120,
+t-centralen,saluhall,walk,420,0,
+t-centralen,saluhall,bike,240,0,
+t-centralen,saluhall,taxi,180,80,
+t-centralen,kontor,walk,480,0,
+t-centralen,kontor,bike,300,0,
+t-centralen,vardcentral,walk,540,0,
+t-centralen,vardcentral,sl,300,39,
+t-centralen,gym-friluftsgard,walk,900,0,
+t-centralen,gym-friluftsgard,sl,480,39,
+t-centralen,butik,walk,780,0,
+t-centralen,butik,sl,420,39,
+t-centralen,kungstradgarden,walk,480,0,
+t-centralen,kungstradgarden,bike,300,0,
+fika-bageri,soderklubben,walk,300,0,
+fika-bageri,matbutik,walk,420,0,
+fika-bageri,soderklubben,taxi,180,80,
+matbutik,soderklubben,walk,600,0,
+kontor,kungstradgarden,walk,420,0,
+kontor,saluhall,walk,360,0,
+kontor,vardcentral,walk,300,0,
+butik,kontor,walk,840,0,
+butik,kontor,sl,420,39,
+butik,gym-friluftsgard,walk,600,0,
+t-centralen,budcentral,sl,1500,39,Metro to outer suburbs
+t-centralen,budcentral,taxi,1200,150,Long taxi to outer suburbs
+budcentral,kungstradgarden,sl,1800,39,Commute back toward the city

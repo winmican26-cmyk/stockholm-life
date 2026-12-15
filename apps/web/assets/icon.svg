@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Stockholm Life">
+  <rect width="512" height="512" rx="112" fill="#0d2b3a"/>
+  <circle cx="256" cy="212" r="112" fill="none" stroke="#f6b44c" stroke-width="32"/>
+  <circle cx="256" cy="212" r="34" fill="#f6b44c"/>
+  <path d="M84 356c57-44 114-44 172 0s115 44 172 0" fill="none" stroke="#eaf4f7" stroke-width="28" stroke-linecap="round"/>
+  <path d="M84 420c57-44 114-44 172 0s115 44 172 0" fill="none" stroke="#3f7e98" stroke-width="28" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,8 @@
+tier_rank,slug,name_en,name_sv,district_slug,example_areas,weekly_rent_sek,move_in_multiplier,privileged_move_in_multiplier,income_requirement_mult,capacity_guests,start_eligible,eviction_flag_blocks,active
+0,emergency,Emergency housing,Nödbostad,per_lease,City shelter,0,0,0,0,0,false,false,true
+1,shared-room,Shared room (inneboende),Delat rum (inneboende),outer,Rinkeby; Tensta; Skärholmen; Husby,900,3,1.5,0,1,true,false,true
+2,student-corridor,Student corridor room,Studentkorridor,vasastan,Campus areas,1100,3,1.5,0,1,true,false,true
+3,outer-one-room,Outer-suburb 1-room,Ytterförorts etta,outer,Rinkeby; Tensta; Skärholmen; Husby; Järva,1800,3,1.5,0,2,true,false,true
+4,inner-suburb-starter,Inner-suburb starter / Södermalm shared,Innerförortsstart / Södermalm delat,vasastan; sodermalm,Vasastan starter; Södermalm,2800,3,1.5,3,2,true,false,true
+5,inner-two-room,Södermalm / Kungsholmen 2-room,Södermalm / Kungsholmen tvåa,sodermalm,Södermalm; Kungsholmen,3800,3,1.5,3,3,false,false,true
+6,ostermalm-premium,Östermalm / premium Vasastan,Östermalm / exklusiv Vasastan,ostermalm,Östermalm; Vasastan,5500,3,1.5,3,3,false,true,true

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ADMIN_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+      APP_DB_NAME: stockholm_life_ci
+      MIGRATOR_PASSWORD: ci_migrator_password
+      APP_PASSWORD: ci_app_password
+      MIGRATOR_DATABASE_URL: postgresql://sl_migrator:ci_migrator_password@127.0.0.1:5432/stockholm_life_ci
+      DATABASE_URL: postgresql://sl_app:ci_app_password@127.0.0.1:5432/stockholm_life_ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.22.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Bootstrap database roles
+        run: pnpm db:bootstrap
+
+      - name: Run migrations as sl_migrator
+        run: pnpm db:migrate
+
+      - name: Lint, architecture rules, typecheck and tests
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build

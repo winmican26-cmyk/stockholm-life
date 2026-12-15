@@ -1,0 +1,13 @@
+job_slug,rank,title_en,title_sv,employer_name,location_slug,skill_slug,pay_sek_per_shift,shift_energy_cost,promotion_skill_level_min,promotion_completed_shifts_min,promotion_reliability_min
+barista,1,Barista,Barista,Fika & Bageri,fika-bageri,charisma,1050,12,3,3,90
+barista,2,Shift Lead Barista,Skiftledare barista,Fika & Bageri,fika-bageri,charisma,1250,12,6,8,90
+barista,3,Cafe Manager,Kaféchef,Fika & Bageri,fika-bageri,charisma,1500,12,0,0,0
+retail-assistant,1,Retail Assistant,Butiksbiträde,Butik,butik,charisma,1000,12,3,3,90
+retail-assistant,2,Senior Retail Assistant,Erfaren butiksbiträde,Butik,butik,charisma,1200,12,6,8,90
+retail-assistant,3,Store Supervisor,Butiksansvarig,Butik,butik,charisma,1450,12,0,0,0
+delivery-rider,1,Delivery Rider,Budcyklist,Budcentral,budcentral,fitness,1150,20,3,3,90
+delivery-rider,2,Lead Rider,Huvudbud,Budcentral,budcentral,fitness,1350,20,6,8,90
+delivery-rider,3,Depot Coordinator,Depotsamordnare,Budcentral,budcentral,fitness,1600,20,0,0,0
+office-support,1,Office Support,Kontorsstöd,Kontor,kontor,tech,1200,12,3,3,90
+office-support,2,Office Coordinator,Kontorssamordnare,Kontor,kontor,tech,1400,12,6,8,90
+office-support,3,Operations Lead,Operativ ledare,Kontor,kontor,tech,1650,12,0,0,0

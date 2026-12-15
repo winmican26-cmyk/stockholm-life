@@ -1,0 +1,46 @@
+key,value_json,config_version,notes
+needs.start_value,80,1,Starting value for all six needs after character creation
+needs.offline_floor,15,1,Needs stop draining at this floor while player is offline
+needs.warning_threshold,25,1,Warning state and 0.75 pay/XP multiplier while Hunger or Energy is below this
+needs.critical_zero_seconds,7200,1,Seconds at 0 before sickness triggers
+needs.drain_hunger_per_hour,4.0,1,Calibration drain per real hour
+needs.drain_energy_per_hour,6.0,1,
+needs.drain_fun_per_hour,3.0,1,
+needs.drain_social_per_hour,3.0,1,
+needs.drain_hygiene_per_hour,5.0,1,
+needs.drain_bladder_per_hour,9.0,1,
+birth.privileged_probability,0.25,1,Published odds shown before rolling; once per character
+birth.starting_cash_privileged_sek,15000,1,
+birth.starting_cash_hustle_sek,4000,1,
+birth.hustle_loan_sek,10000,1,0% interest relocation/study loan
+birth.loan_repayment_rate,0.10,1,Share of each shift gross pay auto-repaid
+birth.loan_due_days,90,1,Remaining balance due on day 90
+birth.privileged_move_in_multiplier,1.5,1,Normal move-in is 3x weekly rent
+housing.rent_due_weekday,0,1,0 = Sunday (ISO weekday); due time 20:00 Europe/Stockholm
+housing.rent_due_hour,20,1,Local Europe/Stockholm hour
+housing.first_rent_min_days,7,1,First rent due at least 7 days after move-in
+housing.invoice_lead_hours,72,1,Invoice generated 72h before due date
+housing.grace_hours,48,1,Grace after due date before late fee and delinquency
+housing.eviction_after_grace_hours,24,1,Eviction to Tier 0 after this
+housing.late_fee_sek,300,1,
+housing.eviction_flag_days,3,1,Blocks Tier 6+ for 3 game days
+jobs.shift_energy_cost_default,12,1,Delivery rider overrides with 20
+jobs.shift_min_seconds,90,1,Server-enforced minimum shift completion time
+jobs.shift_sequence_seconds_min,120,1,Interactive shift sequence length
+jobs.shift_sequence_seconds_max,240,1,
+jobs.max_applications,3,1,
+jobs.max_rostered_days_per_week,5,1,
+jobs.abandon_pay_rate,0.5,1,
+jobs.low_need_pay_multiplier,0.75,1,Applied while Hunger or Energy below 25
+jobs.base_reliability,100,1,
+jobs.missed_shift_reliability_penalty,10,1,Calibration
+loan.garnishment_rate,0.10,1,10% of gross shift pay while loan balance > 0
+tutorial.completion_reward_sek,500,1,Server-awarded once
+travel.sl_flat_fare_sek,39,1,Flat SL metro/bus fare per trip
+travel.taxi_min_fare_sek,80,1,
+travel.taxi_max_fare_sek,150,1,
+housing.tier0_sleep_restore,60,1,Emergency housing restores only 60 energy on sleep
+account.incomplete_purge_days,30,1,Purge incomplete onboarding accounts
+account.delete_grace_days,30,1,Self-service deletion grace period
+chat.message_max_chars,280,1,Text-only chat
+chat.retention_days,30,1,Delete or anonymize after 30 days

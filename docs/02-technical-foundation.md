@@ -89,18 +89,23 @@ Everything in the diagram can initially run as **three processes** (`web`, `real
 ```
 stockholmlife/
   apps/
-    web/          # Next.js PWA: landing, onboarding, phone UI, admin
+    web/          # Next.js PWA: landing, onboarding, phone UI, admin (manifest + sw.js + offline shell)
     realtime/     # Socket.IO server: presence, location chat, notifications
     worker/       # Scheduled jobs: rent invoices, grace/eviction, cleanups
   packages/
     game-core/    # Pure domain: needs, economy, shifts, rent, travel, RNG/clock
     db/           # Drizzle schema, migrations, repositories, seed catalogs
     ui/           # Design tokens, phone shell, shared components
-    config/       # Shared tsconfig/eslint/tailwind config
-    shared/       # Zod contracts, constants, i18n key types
-  docs/           # These documents + ADRs + runbooks
-  infra/          # Docker compose, Fly config, CI templates
+    shared/       # Zod contracts, constants, i18n key types, shared health server
+  content/
+    catalog/      # MVP seed CSVs (locations, edges, housing, jobs, traits, dreams, config)
+  scripts/        # check-rules.mjs architecture guard
+  docs/           # These documents + ADRs + runbooks + legal drafts + wireframes
+  infra/          # Docker compose, Dockerfile, Fly configs
+  .github/        # CI workflow
 ```
+
+Shared tooling (tsconfig base, Biome, workspace yaml) lives at the repository root instead of a separate `packages/config`; UI design tokens live in `packages/ui`.
 
 ---
 

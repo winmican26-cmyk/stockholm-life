@@ -1,0 +1,13 @@
+slug,kind,district_slug,name_en,name_sv,x,y,is_workplace,active,notes
+home,home,per_lease,Home,Hem,0,0,false,true,Resolved per active lease tier coordinate
+fika-bageri,cafe,sodermalm,Fika & Bageri,Fika & Bageri,52,74,true,true,Barista workplace and fika restore
+matbutik,groceries,sodermalm,Matbutik,Matbutik,40,66,false,true,Groceries for home-cooked meals
+saluhall,restaurant,norrmalm,Saluhall,Saluhall,60,38,false,true,Restaurant meals
+soderklubben,nightlife,sodermalm,Söderklubben,Söderklubben,46,82,false,true,Nightlife venue (Fun and Social at night)
+gym-friluftsgard,gym,vasastan,Gym & Friluftsgård,Gym & Friluftsgård,45,24,false,true,Gym and outdoor fitness
+t-centralen,transport,norrmalm,T-Centralen,T-Centralen,55,45,false,true,Transport hub and central meeting point
+kontor,office,norrmalm,Kontor,Kontor,66,32,true,true,Office support workplace
+butik,retail,vasastan,Butik,Butik,42,34,true,true,Retail assistant workplace
+budcentral,depot,outer,Budcentral,Budcentral,8,12,true,true,Delivery rider workplace and depot
+vardcentral,clinic,vasastan,Vårdcentral,Vårdcentral,48,30,false,true,Clinic visit for instant sickness recovery
+kungstradgarden,park,norrmalm,Kungsträdgården,Kungsträdgården,64,50,false,true,Central park and free Fun/Social restore

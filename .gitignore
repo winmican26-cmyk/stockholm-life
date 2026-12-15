@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Tooling
+.playwright/
+playwright-report/
+test-results/
+*.log
+.tmp/
+
+# OS
+.DS_Store
+Thumbs.db

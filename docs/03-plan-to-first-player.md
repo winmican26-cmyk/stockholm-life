@@ -83,19 +83,21 @@ Each milestone has a single objective and testable exit gate. **Do not start the
 
 **Objective:** A building, deployable skeleton and settled decisions.
 
-- [ ] Confirm ADRs in `04-decisions-and-open-questions.md` (or accept defaults).
-- [ ] Create repository, monorepo layout, lint/typecheck/test CI.
-- [ ] Provision Fly.io (Stockholm), managed Postgres (EU), Redis (EU), Cloudflare DNS, staging + production apps.
-- [ ] `GET /api/healthz` deployed on staging and production placeholder.
-- [ ] DB migration pipeline works with separate migrator role.
-- [ ] Secret management, branch protection (or CI-only gating for solo), conventional commits.
-- [ ] Write ADR-013 (beta gating) and ADR-014 (analytics) as implemented.
-- [ ] Draft data inventory and cookie policy; open legal entity question with founder.
-- [ ] Event schema v1 and funnel definitions documented in repo (`docs/analytics.md`).
-- [ ] Low-fidelity wireframes for landing, age gate, account, character creator, birth roll, home choice, phone home, map, chat.
-- [ ] Content catalog spreadsheet: 12 locations, travel edges, 4 jobs, 7 housing tiers, 10 traits, 5 dreams.
+- [x] Confirm ADRs in `04-decisions-and-open-questions.md` (founder: "Proceed with default", 2026-12-15; ADR-012 legal entity remains open).
+- [x] Create repository, monorepo layout, lint/typecheck/test CI (workflow authored; GitHub run pending push).
+- [ ] Provision Fly.io (Stockholm), managed Postgres (EU), Redis (EU), Cloudflare DNS, staging + production apps. **(blocked: no Fly auth, no Docker daemon, domain/DNS unconfirmed — see `docs/runbooks/provisioning.md`)**
+- [ ] `GET /api/healthz` deployed on staging and production placeholder. **(local verified on web/realtime/worker; staging/prod pending provisioning)**
+- [x] DB migration pipeline works with separate migrator role (verified against Postgres 16: bootstrap idempotent, migrate idempotent, app role DDL denied, integration tests green).
+- [x] Secret management, branch protection (or CI-only gating for solo), conventional commits (secrets via env/Fly secrets; CI workflow; remote push at close).
+- [x] Write ADR-013 (beta gating) and ADR-014 (analytics) as implemented (accepted; analytics in `docs/analytics.md`).
+- [x] Draft data inventory and cookie policy; open legal entity question with founder (`docs/legal/`).
+- [x] Event schema v1 and funnel definitions documented in repo (`docs/analytics.md`, `packages/shared/src/analytics.ts`).
+- [x] Low-fidelity wireframes for landing, age gate, account, character creator, birth roll, home choice, phone home, map, chat (`docs/design/wireframes.md`).
+- [x] Content catalog spreadsheet: 12 locations, travel edges, 4 jobs (x3 ranks), 7 housing tiers, 10 traits, 5 dreams (`content/catalog/`; product review pending, draft = config_version 1).
+- [x] PWA baseline added (manifest, icons, service worker offline shell, install button, mobile safe-area/viewport) ahead of M6, per founder requirement that Stockholm Life is a PWA playable on mobile.
+- [x] Lagos Life/Vatar public reference study and parity checklist (`docs/05-reference-lagos-life.md`).
 
-**Exit gate:** CI green on an empty app; staging health check returns 200; founder has confirmed or defaulted every open decision that blocks M1; catalog reviewed by product.
+**Exit gate:** CI green on an empty app; staging health check returns 200; founder has confirmed or defaulted every open decision that blocks M1; catalog reviewed by product. *Local portion passed (see `docs/m0-evidence.md`); external provisioning items remain open as listed above.*
 
 **Est:** 2–3 days.
 
@@ -420,7 +422,7 @@ Also track: time per onboarding step, error codes by endpoint, socket disconnect
 
 | Milestone | Status | Gate passed on | Notes |
 |-----------|--------|----------------|-------|
-| M0 Foundations | Not started | — | — |
+| M0 Foundations | In progress — local scaffold, DB pipeline, PWA shell, docs/catalog done; external Fly/domain provisioning pending | — | Evidence: `docs/m0-evidence.md`; runbook: `docs/runbooks/provisioning.md` |
 | M1 Anonymous account | Not started | — | — |
 | M2 Character, birth, home, ledger | Not started | — | — |
 | M3 World slice | Not started | — | — |

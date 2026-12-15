@@ -1,0 +1,31 @@
+{
+  "name": "stockholm-life",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @stockholmlife/web dev",
+    "dev:realtime": "pnpm --filter @stockholmlife/realtime dev",
+    "dev:worker": "pnpm --filter @stockholmlife/worker dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check:rules": "node scripts/check-rules.mjs",
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm lint && pnpm check:rules && pnpm typecheck && pnpm test",
+    "db:bootstrap": "pnpm --filter @stockholmlife/db bootstrap",
+    "db:generate": "pnpm --filter @stockholmlife/db generate",
+    "db:migrate": "pnpm --filter @stockholmlife/db migrate"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

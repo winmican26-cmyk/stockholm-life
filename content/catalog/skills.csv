@@ -1,0 +1,6 @@
+slug,name_en,name_sv,max_level,mvp_in_scope
+charisma,Charisma,Karisma,10,true
+tech,Tech,Teknik,10,true
+fitness,Fitness,Kondition,10,true
+culture,Culture,Kultur,10,true
+finance,Finance,Finans,10,true

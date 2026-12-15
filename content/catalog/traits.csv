@@ -1,0 +1,11 @@
+slug,name_en,name_sv,effect_json
+hustler,Hustler,Entreprenör,"{'work_xp_mult': 1.10, 'gig_pay_mult': 1.05}"
+fika-lover,Fika-lover,Fikavän,"{'hunger_drain_mult': 0.85, 'fika_fun_bonus': 10}"
+nightlife,Nightlife,Nattuggla,"{'nightlife_restore_mult': 1.15, 'hygiene_drain_mult': 1.10}"
+gym-rat,Gym rat,Friluftsliv,"{'energy_drain_mult': 0.90, 'fitness_xp_mult': 1.15}"
+smooth-talker,Smooth talker,Charmer,"{'charisma_xp_mult': 1.10, 'customer_facing_pay_mult': 1.05}"
+lazy-bone,Lazy bone,Latmask,"{'energy_drain_mult': 0.85, 'work_xp_mult': 0.90}"
+clean,Clean,Hygienisk,"{'hygiene_drain_mult': 0.85}"
+night-owl,Night owl,Nattmänniska,"{'late_night_energy_drain_mult': 0.80}"
+tech-bro-sis,Tech bro/sis,Startup,"{'tech_xp_mult': 1.10}"
+musical,Musical,Kultur,"{'culture_xp_mult': 1.10, 'cultural_venue_fun_mult': 1.15}"
