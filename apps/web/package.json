@@ -8,19 +8,23 @@
     "build": "next build",
     "start": "next start --port 3000",
     "generate:icons": "node scripts/generate-icons.mjs",
+    "test": "vitest run --passWithNoTests",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@stockholmlife/db": "workspace:*",
     "@stockholmlife/shared": "workspace:*",
     "@stockholmlife/ui": "workspace:*",
+    "ioredis": "6.2.0",
     "next": "16.5.2",
+    "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "sharp": "0.35.6",

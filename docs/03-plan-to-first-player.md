@@ -107,17 +107,19 @@ Each milestone has a single objective and testable exit gate. **Do not start the
 
 **Objective:** A real person can pass the age gate and create/log into an email-less account on staging, safely.
 
-- [ ] Postgres schema for `accounts`, `sessions`, `audit_log`, `job_runs`; migrations applied.
-- [ ] `POST /api/auth/register` with Zod validation, Argon2id, username uniqueness (citext), reserved names, profanity filter, password policy, breached-password check, optional email validation.
-- [ ] Cloudflare Turnstile on registration and login.
-- [ ] Session cookie (`HttpOnly`, `Secure`, `SameSite=Lax`), session table, login/logout, session rotation, logout-all.
-- [ ] Auth rate limits in Redis (per IP and per username); generic error messages.
-- [ ] `GET /api/me`; protected route middleware; CSRF Origin check on mutations.
-- [ ] Landing page v1 (SSR, fast, EN/SV strings, links to legal placeholders, install prompt later).
-- [ ] Age gate → account form → resume logic (`onboarding_step`).
-- [ ] Turnstile test keys for local/staging; production keys only in prod.
+- [x] Postgres schema for `accounts`, `sessions`, `audit_log`, `job_runs`; migrations applied (`0001_complete_trauma.sql`, includes `CREATE EXTENSION IF NOT EXISTS citext`).
+- [x] `POST /api/auth/register` with Zod validation, Argon2id (Node `crypto.argon2`, m=19456, t=2, p=1), username uniqueness (citext), reserved names, profanity filter, password policy, breached-password check (bundled list + optional HIBP k-anonymity), optional email validation.
+- [x] Cloudflare Turnstile on registration and login (implicit widget; server `siteverify`; fails closed in prod without secret; published test keys accepted).
+- [x] Session cookie (`HttpOnly`, `Secure` in prod, `SameSite=Lax`), session table (SHA-256 token hashes, sliding 30d + 90d absolute cap), login/logout, session rotation, logout-all.
+- [x] Auth rate limits in Redis (per IP and per username, fixed window, `Retry-After`); in-process fallback when Redis is unavailable; generic login error messages and dummy Argon2 verify for unknown users.
+- [x] `GET /api/me`; protected pages guarded server-side (`requirePageSession`, redirects to `/login`); CSRF Origin check on all auth mutations; 16 KB JSON body cap.
+- [x] Landing page v1 (SSR, EN/SV strings, links to legal placeholders `/legal/terms|privacy|cookies`, install button; `landing_viewed` emitted).
+- [x] Age gate → account form → resume logic (`onboarding_step`); `/onboarding`, `/login`, `/account`, `/onboarding/character` shell.
+- [x] Turnstile test keys documented for local/staging in `.env.example` and runbook; production fails closed without a secret.
 
 **Exit gate:** Integration tests for register/login/logout/rate-limit/password policy/duplicate username pass; Playwright test on staging creates an account with no email and logs back in on a mobile viewport; auth security checklist (OWASP ASVS L1 subset) reviewed; `landing_viewed`, `age_gate_passed`, `account_created` events visible in analytics.
+
+*Status at 2026-12-16: integration/unit tests, production-build HTTP smoke (34/34 checks) and analytics log verification pass locally; OWASP ASVS L1 checklist reviewed by independent security reviewer (see `docs/m1-evidence.md` and `docs/security/auth-checklist.md`). Staging Playwright test remains blocked on Fly provisioning/DNS.*
 
 **Est:** 4–5 days.
 
@@ -423,7 +425,7 @@ Also track: time per onboarding step, error codes by endpoint, socket disconnect
 | Milestone | Status | Gate passed on | Notes |
 |-----------|--------|----------------|-------|
 | M0 Foundations | In progress — local scaffold, DB pipeline, PWA shell, docs/catalog done; external Fly/domain provisioning pending | — | Evidence: `docs/m0-evidence.md`; runbook: `docs/runbooks/provisioning.md` |
-| M1 Anonymous account | Not started | — | — |
+| M1 Anonymous account | In progress — local done (schema/auth API/UI/tests/smoke/security review); staging Playwright blocked on Fly/domain provisioning | — | Evidence: `docs/m1-evidence.md`, `docs/security/auth-checklist.md` |
 | M2 Character, birth, home, ledger | Not started | — | — |
 | M3 World slice | Not started | — | — |
 | M4 Jobs & shifts | Not started | — | — |

@@ -44,9 +44,9 @@ Node `pg_try_advisory_lock`/unlock path exercised via worker heartbeat below.
 
 - `apps/web/src/app/manifest.ts`: installable manifest, standalone portrait, theme `#071b26`, icons 192/512/maskable-512, start `/`.
 - Generated icons from original SVG sources (`apps/web/assets/icon*.svg`) via `pnpm --filter @stockholmlife/web generate:icons` (`sharp`): `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `src/app/apple-icon.png`, `src/app/icon.svg`.
-- `apps/web/public/sw.js`: service worker — caches offline shell and static assets; never caches `/api/*`, `/socket.io`, or non-GET; network-first navigations with `/offline` fallback.
+- `apps/web/src/app/sw.js/route.ts`: generates the service worker with a cache `VERSION` derived from `APP_VERSION` — caches offline shell and static assets; never caches `/api/*`, `/socket.io`, or non-GET; network-first navigations with `/offline` fallback; old `sl-*` caches retired on activate.
 - `apps/web/src/app/sw-register.tsx`: registers `/sw.js` on load in supporting browsers, failure-safe.
-- `apps/web/src/app/install-button.tsx`: native install button when `beforeinstallprompt` fires (Android/Chromium); iOS uses Share → Add to Home Screen.
+- `apps/web/src/app/install-button.tsx`: native install button when `beforeinstallprompt` fires (Android/Chromium), awaiting the user's choice. Dedicated iOS/desktop install guidance is planned for M6.
 - `apps/web/src/app/offline/page.tsx`: localized offline fallback (EN/SV).
 - `layout.tsx`: `viewport-fit=cover`, `themeColor`, `appleWebApp`, `formatDetection`; `globals.css`: safe-area insets, `100dvh`, tap highlight off, `touch-action: manipulation`.
 - `next.config.ts`: `Service-Worker-Allowed: /` and no-store cache headers for `/sw.js`; baseline security headers.

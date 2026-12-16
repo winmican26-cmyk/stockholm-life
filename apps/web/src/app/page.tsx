@@ -1,5 +1,6 @@
 import { brand } from "@stockholmlife/ui";
 import { getLocale, getMessages } from "@/messages";
+import { trackFunnelEvent } from "@/server/analytics";
 import { InstallButton } from "./install-button";
 
 const toneClass: Record<string, string> = {
@@ -11,6 +12,7 @@ const toneClass: Record<string, string> = {
 export default async function LandingPage() {
   const locale = await getLocale();
   const messages = getMessages(locale);
+  trackFunnelEvent("landing_viewed", { surface: "landing", locale });
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-6xl px-5 pb-14 pt-6 sm:px-8">
@@ -24,17 +26,20 @@ export default async function LandingPage() {
           </span>
           <span className="text-lg font-semibold tracking-tight">{brand.name}</span>
         </div>
-        <nav className="hidden items-center gap-7 text-sm text-mist sm:flex" aria-label="Primary">
-          <a className="hover:text-frost" href="#how-it-works">
+        <nav className="flex items-center gap-4 text-sm text-mist sm:gap-7" aria-label="Primary">
+          <a className="hidden hover:text-frost sm:inline" href="#how-it-works">
             {messages.nav.howItWorks}
           </a>
-          <a className="hover:text-frost" href="#city">
+          <a className="hidden hover:text-frost sm:inline" href="#city">
             {messages.nav.city}
           </a>
+          <a
+            className="rounded-full border border-mist/30 px-3 py-1 text-xs font-medium text-frost hover:border-frost"
+            href="/login"
+          >
+            {messages.nav.signIn}
+          </a>
         </nav>
-        <span className="rounded-full border border-mist/30 px-3 py-1 text-xs font-medium text-mist">
-          {messages.nav.status}
-        </span>
       </header>
 
       <section className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr]">
@@ -49,12 +54,12 @@ export default async function LandingPage() {
             {messages.hero.subtitle}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span
-              aria-disabled="true"
-              className="inline-flex cursor-default items-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink"
+            <a
+              href="/onboarding"
+              className="inline-flex items-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink hover:bg-gold/90"
             >
               {messages.hero.ctaPrimary}
-            </span>
+            </a>
             <InstallButton label={messages.pwa.install} />
             <a
               href="#how-it-works"
@@ -164,6 +169,17 @@ export default async function LandingPage() {
       </section>
 
       <footer className="border-t border-mist/15 pt-8 text-xs leading-relaxed text-mist/75">
+        <nav className="mb-4 flex flex-wrap gap-5 text-sm text-mist" aria-label="Legal">
+          <a className="hover:text-frost" href="/legal/terms">
+            {messages.footer.terms}
+          </a>
+          <a className="hover:text-frost" href="/legal/privacy">
+            {messages.footer.privacy}
+          </a>
+          <a className="hover:text-frost" href="/legal/cookies">
+            {messages.footer.cookies}
+          </a>
+        </nav>
         <p className="max-w-3xl">{messages.footer.disclaimer}</p>
         <p className="mt-3">{messages.footer.copyright}</p>
       </footer>

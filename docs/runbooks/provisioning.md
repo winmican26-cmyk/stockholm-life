@@ -64,6 +64,12 @@ fly apps create stockholmlife-worker
 fly secrets set -a stockholmlife-web `
   DATABASE_URL="postgresql://sl_app:<pw>@<host>:5432/<db>?sslmode=require" `
   APP_VERSION="<git-sha>" `
+  APP_ORIGIN="https://<your-domain>" `
+  REDIS_URL="redis://:<pw>@<redis-host>:6379" `
+  IP_HASH_PEPPER="<at-least-32-random-chars>" `
+  TURNSTILE_SECRET_KEY="<real-production-turnstile-secret>" `
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY="<real-production-turnstile-site-key>" `
+  HIBP_ENABLED="true" `
   CORS_ORIGIN="https://<your-domain>"
 fly secrets set -a stockholmlife-realtime `
   CORS_ORIGIN="https://<your-domain>" `
@@ -95,7 +101,11 @@ fly deploy . --config infra/fly/worker.toml
 - Point apex/`www` → `stockholmlife-web` Fly cert (`fly certs add <domain>`), enable Fly/Cloudflare proxy as appropriate.
 - Point realtime host (e.g. `rt.<domain>`) → `stockholmlife-realtime`; set `CORS_ORIGIN` to the web origin.
 - Optional staging host (e.g. `staging.<domain>`) → separate Fly apps/DB; add `noindex` (M1+).
-- Turnstile site/secret keys: test keys for local/staging; production keys only in prod secrets (M1+).
+- Turnstile site/secret keys: test site `1x00000000000000000000AA` + test secret `1x0000000000000000000000000000000AA` for local/staging (Cloudflare's published always-pass keys); **real production keys only** in the production Fly secrets. With no `TURNSTILE_SECRET_KEY` in production, registration/login fail closed. A production build rejects the test secret unless `TURNSTILE_ALLOW_TEST_SECRET=true` is explicitly set (use this only on staging; never on production).
+- `citext` extension: `pnpm db:bootstrap` precreates `CREATE EXTENSION IF NOT EXISTS citext` using the admin connection before roles/privileges. On managed Postgres, the admin connection must be allowed to create trusted extensions (or the provider must precreate `citext` in the target database) before `pnpm db:migrate` runs.
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is inlined at build time, so it must be present as a build argument/env for the image build in production; staging can use the test site key.
+- `IP_HASH_PEPPER` must be at least 16 characters; **never rotate it without a plan** because existing `sessions.ip_hash` values become unlinkable (acceptable for hashed security metadata, but document rotation).
+- `REDIS_URL` should point at the EU Redis instance so auth rate limits are shared across web instances; without it the app falls back to a per-process limiter (single-instance only, logged as a warning).
 
 ## 6. Staging + production acceptance for M0 exit gate
 

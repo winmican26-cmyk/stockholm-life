@@ -44,6 +44,12 @@ ADR-014: cookieless EU analytics (Plausible or equivalent) plus Sentry EU. No cr
 - Alert: `error_rate` > 1% of requests over 5 minutes (Sentry).
 - Daily digest to founder: funnel counts, activation rate, evictions, open reports.
 
+## Implementation status (M1)
+
+- Events are emitted by `apps/web/src/server/analytics.ts` (`trackFunnelEvent`): always a structured `[analytics]` log line with `event` + `event_version: 1` + non-PII properties, and optionally forwarded server-side to Plausible when `PLAUSIBLE_API_HOST`/`PLAUSIBLE_DOMAIN` are set.
+- M1 emits: `landing_viewed` (SSR landing render, `locale`), `signup_started`, `age_gate_passed` and `account_created` (`has_email`) from the successful registration route. Nothing containing username, email, IP or credentials is sent.
+- `age_gate_passed` and `signup_started` currently fire together with `account_created` on successful registration; splitting them to the exact client interaction can be refined when the analytics script is wired in M6/M7.
+
 ## Change control
 
 Adding/renaming an event requires updating `packages/shared/src/analytics.ts` and this document in the same change. Breaking changes bump `event_version`.

@@ -60,6 +60,10 @@ async function bootstrap(options: BootstrapOptions): Promise<void> {
   const target = new Client({ connectionString: databaseUrl(options.adminUrl, options.database) });
   await target.connect();
   try {
+    // Precreate the trusted citext extension as the admin so migrations never
+    // depend on extension-creation rights of the migrator role (managed
+    // Postgres providers can restrict CREATE EXTENSION).
+    await target.query("CREATE EXTENSION IF NOT EXISTS citext");
     // The migrator owns the schema; the app role gets DML only. Default
     // privileges ensure future migration-created tables are usable by sl_app.
     await target.query(`ALTER SCHEMA public OWNER TO ${DB_ROLES.migrator}`);
