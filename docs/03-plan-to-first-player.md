@@ -425,7 +425,7 @@ Also track: time per onboarding step, error codes by endpoint, socket disconnect
 | Milestone | Status | Gate passed on | Notes |
 |-----------|--------|----------------|-------|
 | M0 Foundations | In progress — local scaffold, DB pipeline, PWA shell, docs/catalog done; external Fly/domain provisioning pending | — | Evidence: `docs/m0-evidence.md`; runbook: `docs/runbooks/provisioning.md` |
-| M1 Anonymous account | In progress — local done (schema/auth API/UI/tests/smoke/security review); staging Playwright blocked on Fly/domain provisioning | — | Evidence: `docs/m1-evidence.md`, `docs/security/auth-checklist.md` |
+| M1 Anonymous account | In progress — local done (schema/auth API/UI/tests/smoke/security review, CI run `49679769420` green); staging Playwright blocked on Fly/domain provisioning | — | Evidence: `docs/m1-evidence.md`, `docs/security/auth-checklist.md` |
 | M2 Character, birth, home, ledger | Not started | — | — |
 | M3 World slice | Not started | — | — |
 | M4 Jobs & shifts | Not started | — | — |

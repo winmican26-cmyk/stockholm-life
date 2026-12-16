@@ -73,6 +73,7 @@ Verified:
 
 | Item | Status | Reason |
 |------|--------|--------|
+| GitHub Actions CI run | **Passed** | Run `49679769420` on `winmican26-cmyk/stockholm-life` `main` (`55bc0b9`): all steps green in 41s — install, bootstrap (incl. citext precreate), migrate as `sl_migrator`, lint/check-rules/typecheck/tests with Postgres 16 service (incl. web auth integration tests), build. URL: https://github.com/winmican26-cmyk/stockholm-life/actions/runs/49679769420 |
 | Staging Playwright test (create email-less account, log back in, mobile viewport) | **Blocked** | No Fly auth token / DNS yet. Local production-build HTTP smoke covers the same flows without a browser. |
 | Fly secrets for M1 (`IP_HASH_PEPPER`, Turnstile real keys, `REDIS_URL`, `APP_ORIGIN`, `HIBP_ENABLED`) | **Blocked** | Same provisioning blocker; runbook updated. |
 | Real Turnstile widget rendering with a site key | **Not exercised** | Server verification path unit-tested with siteverify mock + test secret; browser widget requires a site key/network. |

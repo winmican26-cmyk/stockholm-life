@@ -2,7 +2,7 @@
 
 Browser-first, 18+, free-to-play multiplayer life simulation set in a persistent, shared, stylized Stockholm. Built as an installable **mobile-first PWA** (Android, iOS, desktop) — no native app required.
 
-**Status:** M0 Foundations — local scaffold validated (web PWA shell, realtime, worker, Postgres roles/migrations, CI config, docs, content catalog). External Fly.io/domain provisioning pending (see [docs/runbooks/provisioning.md](docs/runbooks/provisioning.md)).
+**Status:** M1 Anonymous account — local implementation validated (PWA shell, realtime/worker skeletons, Postgres roles/migrations, anonymous accounts + sessions + onboarding UI/API, tests, security checklist, CI green). Staging deployment (Fly.io/domain) and the staging Playwright account test remain pending (see [docs/runbooks/provisioning.md](docs/runbooks/provisioning.md)).
 
 ## Read these in order
 
@@ -14,7 +14,7 @@ Browser-first, 18+, free-to-play multiplayer life simulation set in a persistent
 | 4 | [docs/04-decisions-and-open-questions.md](docs/04-decisions-and-open-questions.md) | Decision log (ADRs) and what the founder still needs to decide |
 | 5 | [docs/05-reference-lagos-life.md](docs/05-reference-lagos-life.md) | Lagos Life / Vatar public reference study, parity checklist, consultation log |
 
-Supporting: [docs/analytics.md](docs/analytics.md) · [docs/design/wireframes.md](docs/design/wireframes.md) · [docs/legal/](docs/legal/) (drafts) · [docs/runbooks/provisioning.md](docs/runbooks/provisioning.md) · [docs/m0-evidence.md](docs/m0-evidence.md) · [content/catalog/](content/catalog/)
+Supporting: [docs/analytics.md](docs/analytics.md) · [docs/design/wireframes.md](docs/design/wireframes.md) · [docs/legal/](docs/legal/) (drafts) · [docs/security/auth-checklist.md](docs/security/auth-checklist.md) · [docs/runbooks/provisioning.md](docs/runbooks/provisioning.md) · [docs/m0-evidence.md](docs/m0-evidence.md) · [docs/m1-evidence.md](docs/m1-evidence.md) · [content/catalog/](content/catalog/)
 
 ## The milestone in one sentence
 
